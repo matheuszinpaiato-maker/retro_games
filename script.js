@@ -1,3 +1,5 @@
+const API_URL = "http://localhost:3000"
+
 const btnCadastrar = document.getElementById("btnCadastrar")
 const btnCancelar = document.getElementById("btnCancelar")
 const modal = document.getElementById("modalCadastro")
@@ -11,18 +13,68 @@ btnCadastrar.addEventListener("click", () => {
 btnCancelar.addEventListener("click", () => {
     modal.close();
 })
-form.addEventListener("submit", (evento) => {
+
+async function carregarJogos() {
+    try {
+        const resposta = await fetch(API_URL + '/listar')
+        const jogos = await resposta.json()
+        lista.innerHTML = ""
+  
+
+        if (jogos.length === 0) {
+            mensagemVazia.hidden = false
+            lista.appendChild(mensagemVazia)
+            return
+        }
+
+        mensagemVazia.hidden = true
+
+        //Renderize os discos encontrados
+        jogos.forEach(jogo => {
+    
+            criarCard(jogo.titulo, jogo.plataforma, jogo.desenvolvedora, jogo.imagem, jogo.preco)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+        })
+    } catch (erro) {
+        console.error("Erro ao carregar discos", erro)
+        alert("Não fo possivel conectar ao servidor")
+
+    }
+
+}
+
+form.addEventListener("submit", async (evento) => {
     evento.preventDefault()
 
-    const titulo = document.getElementById("titulo").value.trim()
-    const plataforma = document.getElementById("plataforma").value.trim()
-    const desenvolvedora = document.getElementById("desenvolvedora").value.trim()
-    const imagem = document.getElementById("imagem").value.trim()
-    const preco = Number(document.getElementById("preco").value)
-    criarCard(titulo, plataforma, desenvolvedora, imagem, preco)
-    form.reset()
-    modal.close()
+    const novoDisco = {
+        album: document.getElementById("album").value.trim(),
+        artista: document.getElementById("artista").value.trim(),
+        genero: document.getElementById("genero").value.trim(),
+        imagem: document.getElementById("imagem").value.trim(),
+        preco: Number(document.getElementById("preco").value)
+    }
+    try {
+        const resposta = await fetch(API_URL + '/cadastrar', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(novoDisco)
+        })
+
+        if (resposta.ok) {
+            form.reset()
+            modal.close()
+            carregarDiscos()
+        } else {
+            alert("Erro ao salvar discos. Verifique BD")
+        }
+    } catch {
+        console.error("Erro na requisição:")
+        alert("Erro de conexão com o servidor")
+    }
+
 })
+
 function criarCard(titulo, plataforma, desenvolvedora, imagem, preco){
     mensagemVazia.hidden = true;
     const card = document.createElement("article")
@@ -47,3 +99,4 @@ function criarCard(titulo, plataforma, desenvolvedora, imagem, preco){
     card.append(capa,info)
     lista.appendChild(card)
 }
+carregarJogos()
