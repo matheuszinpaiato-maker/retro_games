@@ -28,13 +28,13 @@ const mostrarJogos =(req, res) => {
 }
 
 const novoJogo = (req, res)=>{
-    const{  titulo, plataforma, desenvolvedora, imagem_url, preco }=req.body
+    const{titulo, plataforma, desenvolvedora, imagem, preco} = req.body
 
-    if(titulo && plataforma && desenvolvedora && imagem_url && preco){
-        const sql = "INSERT INTO jogos (titulo, plataforma, desenvolvedora, imagem_url, preco) VALOR (?, ?, ?, ?, ?)"
-        const valores = [titulo, plataforma, desenvolvedora, imagem_url, preco]
+    if(titulo && plataforma && desenvolvedora && imagem && preco){
+        const sql = "INSERT INTO jogos (titulo, plataforma, desenvolvedora, imagem_url, preco) VALUES (?, ?, ?, ?, ?)";
+        const valores = [titulo, plataforma, desenvolvedora, imagem, preco];
 
-        db.query(sql, valores,(erro, resultado)=>{
+        db.query(sql, valores,(erro, resultado) => {
             if(erro){
                 return res.status(500).send("Erro ao inserir jogo")
             }
@@ -52,7 +52,6 @@ app.use(express.urlencoded({extended: true}))
 
 const porta = 3000
 
-//Rotas
 app.get("/listar", mostrarJogos)
 app.post("/cadastrar", novoJogo)
 

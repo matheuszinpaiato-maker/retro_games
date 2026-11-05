@@ -20,3 +20,5 @@ INSERT INTO jogos(titulo, plataforma, desenvolvedora, imagem_url, preco) VALUES
 ('zelda ocarina of time','console','Nintendo','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4MK_0sJyEPU1AcEm9JTxROC_pjTFToYyr6iUNPgCdaQ&s=10',10.00);
 
 SELECT * FROM jogos;
+
+DELETE FROM jogos WHERE id = ?;
