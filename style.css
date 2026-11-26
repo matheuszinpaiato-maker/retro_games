@@ -66,10 +66,11 @@ button {
 button:hover {
     background-color: #d6c8bb;
 }
-.listar-jogos {
+.listar-Jogos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    align-items: stretch;
 }
 #mensagemVazia {
     color: #70676f;
@@ -176,4 +177,46 @@ footer p {
     margin: 24px 0 0;
     font-size: 14px;
     color: #8f857a;
+}
+.acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+button.cancelar {
+    background: #e7e1d9;
+    color: #252525;
+}
+
+button.cancelar:hover {
+    background: #d5ccc1;
+}
+
+.capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.acoes-card {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.acoes-card button {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+button.btn-editar {
+    background: #201c1a;
+}
+
+button.btn-excluir {
+    background: #c0392b;
 }

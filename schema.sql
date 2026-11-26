@@ -13,7 +13,7 @@ CREATE TABLE jogos(
 );
 
 DESCRIBE jogos;
-
+    
 INSERT INTO jogos(titulo, plataforma, desenvolvedora, imagem_url, preco) VALUES
 ('Pokemon fire red','console','Game Freak','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTptoFrTYKME6JbW64Qvcvha_UtLrTHuFXYLm7ksAGenCAJ7NfEnSkGWg4&s=10',25.00),
 ('Pac Man','console','Namco','https://s2-techtudo.glbimg.com/VCJRju4PgFAdnsydCXQIRLm5Cv4=/0x0:695x316/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2021/A/2/Z4MOo0Ql6rddX22akUYg/2015-01-30-pac-man-jogos-modernos-001.jpg',15.00),
